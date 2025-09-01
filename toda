@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+  h1 { text-align: center; }
+  .form-group { margin-bottom: 10px; }
+  input, select { padding: 5px; width: 200px; }
+  button { padding: 5px 10px; margin-left: 5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; }
+  th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+  th { background: #eee; }
+</style>
+</head>
+<body>
+
+<h1>To-Do List</h1>
+
+<div>
+  <div class="form-group">
+    <label>ชื่อ: </label>
+    <input type="text" id="taskName">
+  </div>
+  <div class="form-group">
+    <label>ราคา: </label>
+    <input type="number" id="taskPrice">
+  </div>
+  <div class="form-group">
+    <label>หมายเหตุ: </label>
+    <input type="text" id="taskNote">
+  </div>
+  <div class="form-group">
+    <label>หมวดหมู่: </label>
+    <select id="taskCategory">
+      <option value="ทั่วไป">ทั่วไป</option>
+      <option value="งาน">งาน</option>
+      <option value="ส่วนตัว">ส่วนตัว</option>
+      <option value="อื่นๆ">อื่นๆ</option>
+    </select>
+  </div>
+  <button onclick="addTask()">เพิ่มรายการ</button>
+</div>
+
+<table id="taskTable">
+  <thead>
+    <tr>
+      <th>ชื่อ</th>
+      <th>ราคา</th>
+      <th>หมายเหตุ</th>
+      <th>หมวดหมู่</th>
+      <th>ลบ</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+
+<script>
+let tasks = [];
+
+function addTask() {
+  const name = document.getElementById('taskName').value;
+  const price = document.getElementById('taskPrice').value;
+  const note = document.getElementById('taskNote').value;
+  const category = document.getElementById('taskCategory').value;
+
+  if(!name || !price) {
+    alert('กรุณากรอกชื่อและราคา');
+    return;
+  }
+
+  const task = { name, price, note, category };
+  tasks.push(task);
+  renderTasks();
+
+  // ล้างฟอร์ม
+  document.getElementById('taskName').value = '';
+  document.getElementById('taskPrice').value = '';
+  document.getElementById('taskNote').value = '';
+}
+
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  renderTasks();
+}
+
+function renderTasks() {
+  const tbody = document.querySelector('#taskTable tbody');
+  tbody.innerHTML = '';
+  tasks.forEach((task, index) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${task.name}</td>
+      <td>${task.price}</td>
+      <td>${task.note}</td>
+      <td>${task.category}</td>
+      <td><button onclick="deleteTask(${index})">ลบ</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+</script>
+
+</body>
+</html>
